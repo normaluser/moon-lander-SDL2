@@ -142,7 +142,7 @@ end;
 
 procedure draw_Background;
 begin
-  SDL_RenderCopy(app.Renderer, game.TBack.Textur, NIL, @game.TBack.Rect);
+  SDL_RenderCopy(app.Renderer, game.TBack.Texture, NIL, @game.TBack.Rect);
 end;
 
 procedure load_Background_Names;
@@ -180,7 +180,7 @@ end;
 procedure init_Background;
 begin
   load_Background_Names;
-  game.Background.Textur := LoadTexture('gfx/red_plain.jpg');            { load background }
+  game.Background.Texture := LoadTexture('gfx/red_plain.jpg');           { load background }
   init_Texture;
 end;
 

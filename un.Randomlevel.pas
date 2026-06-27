@@ -75,13 +75,13 @@ VAR a, b, s, x, y, yd, w, h, miny, maxy, num,
     //Fmt : PChar;
     distance : real;
 begin
-  game1.Boden.Textur := SDL_CreateTexture(app.Renderer,SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, xSize, ySize);
-  game1.BodenGrey.Textur := SDL_CreateTexture(app.Renderer,SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, xSize, ySize);
-  SDL_SetRenderTarget(app.Renderer, game1.Boden.Textur);              { Renders into texture }
+  game1.Boden.Texture := SDL_CreateTexture(app.Renderer,SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, xSize, ySize);
+  game1.BodenGrey.Texture := SDL_CreateTexture(app.Renderer,SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, xSize, ySize);
+  SDL_SetRenderTarget(app.Renderer, game1.Boden.Texture);              { Renders into texture }
 
   SDL_SetRenderDrawBlendMode(app.Renderer, SDL_BLENDMODE_BLEND);
-  SDL_SetTextureBlendMode(game1.Boden.Textur, SDL_BLENDMODE_BLEND);
-  SDL_SetTextureBlendMode(game1.BodenGrey.Textur, SDL_BLENDMODE_BLEND);
+  SDL_SetTextureBlendMode(game1.Boden.Texture, SDL_BLENDMODE_BLEND);
+  SDL_SetTextureBlendMode(game1.BodenGrey.Texture, SDL_BLENDMODE_BLEND);
   SDL_SetRenderDrawColor(app.Renderer, 0, 0, 0, 0);
   SDL_RenderClear(app.Renderer);
 
@@ -89,8 +89,8 @@ begin
   yfluct := (random(10) - 5);
 
   num := random(Anz_Back) + 1;
-  backPic.Textur := IMG_LoadTexture(app.Renderer, PChar(backPicNam[num]));
-  SDL_QueryTexture(backPic.Textur, NIL, NIL, @w, @h);
+  backPic.Texture := IMG_LoadTexture(app.Renderer, PChar(backPicNam[num]));
+  SDL_QueryTexture(backPic.Texture, NIL, NIL, @w, @h);
   backPic.Rect.x := 0;
   backPic.Rect.y := 0;
   backPic.Rect.w := xSize;                             { Enlarge the images to scale to the width   }
@@ -120,10 +120,10 @@ begin
     BodenArr[x] := y + Terrain_ySize2;                            { highest point of "moonsurface" }
 
     draw_Terrain_Line(app.Renderer, x, y + Terrain_ySize2);       { Renders into "normal" texture }
-    SDL_SetRenderTarget(app.Renderer, game1.BodenGrey.Textur);
+    SDL_SetRenderTarget(app.Renderer, game1.BodenGrey.Texture);
     RGB.r := 80; RGB.g := 80; RGB.b := 80; RGB.a := 255;
     draw_Line(app.Renderer, RGB, x, y + Terrain_ySize2);
-    SDL_SetRenderTarget(app.Renderer, game1.Boden.Textur);
+    SDL_SetRenderTarget(app.Renderer, game1.Boden.Texture);
 
     if (yd = 1) then                    { check for change direction }
     begin
@@ -175,16 +175,16 @@ begin
             for b := 0 to BIG do
             begin
               draw_Pixel(app.Renderer, game1.curr_lev.landing_color[game1.curr_lev.num_landings], x, y  + Terrain_ySize2 + b);     { Renders into Texture }
-              SDL_SetRenderTarget(app.Renderer, game1.BodenGrey.Textur);
+              SDL_SetRenderTarget(app.Renderer, game1.BodenGrey.Texture);
               draw_Pixel(app.Renderer, game1.curr_lev.landing_color[game1.curr_lev.num_landings], x, y  + Terrain_ySize2 + b);     { Renders into Texture }
-              SDL_SetRenderTarget(app.Renderer, game1.Boden.Textur);
+              SDL_SetRenderTarget(app.Renderer, game1.Boden.Texture);
             end;
 
             draw_Terrain_Line(app.Renderer, x, y + Terrain_ySize2 + succ(BIG));  { Renders into Texture }
-            SDL_SetRenderTarget(app.Renderer, game1.BodenGrey.Textur);
+            SDL_SetRenderTarget(app.Renderer, game1.BodenGrey.Texture);
             RGB.r := 80; RGB.g := 80; RGB.b := 80; RGB.a := 255;
             draw_Line(app.Renderer, RGB, x, y  + Terrain_ySize2 + succ(BIG));   { from platform downto ground }
-            SDL_SetRenderTarget(app.Renderer, game1.Boden.Textur);
+            SDL_SetRenderTarget(app.Renderer, game1.Boden.Texture);
 
             BodenArr[x] := y + Terrain_ySize2 - BIG;   { highest point of "moonsurface" and thickness of the platform }
             INC(x);

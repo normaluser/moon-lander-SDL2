@@ -45,9 +45,11 @@ TYPE PAtlasImage = ^TAtlasImage;
                    end;
      PTextur     = ^TTexture;
      TTexture    = RECORD
-                     namen1 : ARRAY[0..MAX_LINE_LENGTH] of Char;
+                     namen1  : ARRAY[0..MAX_LINE_LENGTH] of Char;
                      Texture : PSDL_Texture;
-                     next : PTextur;
+                     x, y    : Single;
+                     Rect    : TSDL_Rect;
+                     next    : PTextur;
                    end;
      TAI         = RECORD
                      difference, vdiff, max_y, target : Single;
@@ -63,9 +65,9 @@ TYPE PAtlasImage = ^TAtlasImage;
                      ai                                                                   : TAI;
                      curr_lev                                                             : TLevel;
                      gravity, x_vel, y_vel                                                : Single;
-                     Boden, BodenGrey, TBack, thruster_m, thruster_l, thruster_r,
+                     thruster_m, thruster_l, thruster_r,
                      crosshairs, miniship, miniship1, miniship2,
-                     magigames, logo, Background, lander1, lander2                        : TSprite;
+                     magigames, logo, lander1, lander2                                    : TSprite;
                      maxscoreShip, ships_remaining, score, levelscore, difficulty, nr,
                      landing_pad, Timeout, fuel, SoundVol, MusicVol, beacon_x, beacon_y   : Integer;
                      fullscreen                                                           : UInt32;
@@ -73,6 +75,7 @@ TYPE PAtlasImage = ^TAtlasImage;
                      B_thrust_m, B_thrust_l, B_thrust_r, startGame, endGame, newGame,
                      title, newRound, menue, won, loose, destroy, landed, exitloop,
                      pause, director, manual, autopilot, demoMode                         : Boolean;
+                     TBack, Background, Boden, BodenGrey                                  : TTexture;
                    end;
      TDelegating = PROCEDURE;
      TDelegate   = RECORD
@@ -98,7 +101,7 @@ VAR app          : TApp;
     Eagle,
     Rocket,
     BodenRect    : TSprite;
-    backPic      : TSprite;
+    backPic      : TTexture;
     Explo        : ARRAY[1..Max_Exp] of TSprite;
     backPicNam   : ARRAY[1..Max_Back] of String;
     BodenArr     : ARRAY[0..xSize] of Integer;

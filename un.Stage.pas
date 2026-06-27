@@ -59,7 +59,7 @@ var r : TSDL_Rect;
 begin
   if GameEnd then
   begin
-    SDL_RenderCopy(app.Renderer, game.Background.Textur, NIL, NIL);
+    SDL_RenderCopy(app.Renderer, game.Background.Texture, NIL, NIL);
     blitAtlasImageScaled(game.Logo.Textur, game.logo.Rect.x, game.logo.Rect.y, game.logo.Rect.w, game.logo.Rect.h);
     blitAtlasImageScaled(game.Magigames.Textur, game.Magigames.Rect.x, game.Magigames.Rect.y, game.Magigames.Rect.w, game.Magigames.Rect.h);
     drawTextLine(app.renderer, 'Game end !', xSizeHalf, 270, 255, 255, 255, 1, TEXT_ALIGN_CENTER);
@@ -175,8 +175,8 @@ end;
 procedure draw_MoonSurface;
 begin
   if game.opt_fancy_Terrain
-    then SDL_RenderCopy(app.Renderer, game.Boden.Textur, NIL, @game.Boden.Rect)       { fancy Texture }
-    else SDL_RenderCopy(app.Renderer, game.BodenGrey.Textur, NIL, @game.Boden.Rect);  {  grey Texture }
+    then SDL_RenderCopy(app.Renderer, game.Boden.Texture, NIL, @game.Boden.Rect)       { fancy Texture }
+    else SDL_RenderCopy(app.Renderer, game.BodenGrey.Texture, NIL, @game.Boden.Rect);  {  grey Texture }
 end;
 
 procedure draw_LandingSpeedWarn;
@@ -258,7 +258,7 @@ begin
   game.Magigames.Rect.x := xSizeHalf - game.Magigames.Rect.w DIV 2;
   game.Magigames.Rect.y := ySize - game.Magigames.Rect.h - 20;
 
-  SDL_RenderCopy(app.Renderer, game.Background.Textur, NIL, NIL);
+  SDL_RenderCopy(app.Renderer, game.Background.Texture, NIL, NIL);
   blitAtlasImageScaled(game.Logo.Textur, game.logo.Rect.x, game.logo.Rect.y, game.logo.Rect.w, game.logo.Rect.h);
   blitAtlasImageScaled(game.Magigames.Textur, game.Magigames.Rect.x, game.Magigames.Rect.y, game.Magigames.Rect.w, game.Magigames.Rect.h);
 
@@ -286,7 +286,7 @@ VAR a : Integer;
 begin
   if game.Menue = True then
   begin
-    SDL_RenderCopy(app.Renderer, game.Background.Textur, NIL, NIL);
+    SDL_RenderCopy(app.Renderer, game.Background.Texture, NIL, NIL);
     draw_Menue;
   end
   else

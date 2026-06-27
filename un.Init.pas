@@ -103,9 +103,9 @@ begin
   SDL_DestroyTexture(atlasTex);
   SDL_DestroyTexture(Eagle.Textur);
   SDL_DestroyTexture(speedTex);
-  SDL_DestroyTexture(game.BodenGrey.Textur);
-  SDL_DestroyTexture(game.Boden.Textur);
-  SDL_DestroyTexture(game.Background.Textur);
+  SDL_DestroyTexture(game.BodenGrey.Texture);
+  SDL_DestroyTexture(game.Boden.Texture);
+  SDL_DestroyTexture(game.Background.Texture);
   Mix_CloseAudio;
   SDL_DestroyRenderer(app.Renderer);
   SDL_DestroyWindow(app.Window);
